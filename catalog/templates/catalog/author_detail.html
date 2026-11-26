@@ -1,0 +1,26 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h1>{{ object }}</h1>
+
+  {% if object.date_of_birth %}
+    <p><strong>Born:</strong> {{ object.date_of_birth }}</p>
+  {% endif %}
+
+  {% if object.date_of_death %}
+    <p><strong>Died:</strong> {{ object.date_of_death }}</p>
+  {% endif %}
+
+  <hr>
+  <h2>Books by this author</h2>
+  
+  {% if object.book_set.all %}
+    <ul>
+      {% for book in object.book_set.all %}
+        <li><a href="{{ book.get_absolute_url }}">{{ book.title }}</a></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No books by this author are currently available in the library.</p>
+  {% endif %}
+{% endblock %}

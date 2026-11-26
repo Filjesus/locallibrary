@@ -1,0 +1,16 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# База данных и кэш
+db.sqlite3
+__pycache__/
+*.pyc
+
+# Настройки среды
+.env
+
+# Системное
+.DS_Store
+Thumbs.db

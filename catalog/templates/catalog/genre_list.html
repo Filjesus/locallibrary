@@ -1,0 +1,12 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h1>Genres</h1>
+  <ul>
+    {% for genre in genre_list %}
+      <li><a href="{% url 'genre-detail' genre.pk %}">{{ genre.name }}</a></li>
+    {% empty %}
+      <li>Пока ни одного жанра не добавлено.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

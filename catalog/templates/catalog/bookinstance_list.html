@@ -1,0 +1,16 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h1>All book copies</h1>
+  <ul>
+    {% for copy in bookinstance_list %}
+      <li>
+        <a href="{% url 'book-detail' copy.book.pk %}">{{ copy.book.title }}</a>
+        — экземпляр №{{ copy.pk }}, статус: {{ copy.get_status_display }},
+        {% if copy.due_back %}возврат до {{ copy.due_back }}{% else %}срок не установлен{% endif %}
+      </li>
+    {% empty %}
+      <li>Копий книг пока нет.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
